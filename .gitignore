@@ -9,6 +9,7 @@ htmlcov/
 .ruff_cache/
 .venv/
 venv/
+.tools/
 
 # Editors and operating systems
 .DS_Store
@@ -41,6 +42,7 @@ data/annotations/*
 !data/annotations/.gitkeep
 outputs/*
 !outputs/.gitkeep
+!outputs/*_summary.json
 *.db
 *.sqlite
 *.sqlite3

@@ -1,0 +1,49 @@
+{
+  "source_id": "youtube-F7_BwCS6r5M-authorized-copy",
+  "source_metadata": {
+    "source": "/Users/trikien/Library/CloudStorage/OneDrive-TheUniversityofSydney(Students)/Attachments/SunGroup/data/raw/airport_sfo_authorized.mp4",
+    "fps": 29.0,
+    "width": 1280,
+    "height": 720,
+    "frame_count": 9458,
+    "duration_seconds": 326.13793103448273
+  },
+  "traffic": {
+    "entry_count": 3,
+    "exit_count": 1,
+    "footfall_events": 3,
+    "crossing_events": 4,
+    "observed_track_ids": 35,
+    "current_visible_people": 12,
+    "peak_visible_people": 15,
+    "estimated_occupancy": null,
+    "flow_rate_per_minute": 23.27759197324415,
+    "average_observed_dwell_seconds": 3.8502463054187195,
+    "maximum_observed_dwell_seconds": 10.310344827586206,
+    "peak_interval": {
+      "start_seconds": 0.0,
+      "end_seconds": 60.0,
+      "crossing_events": 4
+    },
+    "peak_hour": {
+      "start_seconds": 0.0,
+      "end_seconds": 3600.0,
+      "crossing_events": 4
+    }
+  },
+  "performance": {
+    "processed_frames": 300,
+    "source_duration_processed_seconds": 10.310344827586206,
+    "wall_time_seconds": 16.549060290999478,
+    "processing_fps": 18.127917520680054,
+    "average_frame_latency_ms": 20.71765165332181,
+    "p50_frame_latency_ms": 17.40339600291918,
+    "p95_frame_latency_ms": 25.434888948802836
+  },
+  "semantics": {
+    "track_ids": "temporary and local to this processing session",
+    "footfall_events": "entry crossing events, not globally unique visitors",
+    "dwell_time": "continuous observed duration of temporary tracks",
+    "estimated_occupancy": "available only when initial occupancy is configured"
+  }
+}
