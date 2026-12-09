@@ -1,0 +1,59 @@
+project:
+  source_id: demo-video
+  log_level: INFO
+  random_seed: 42
+
+video:
+  input_path: data/raw/input_video.mp4
+  sample_every_n_frames: 1
+  resize:
+    enabled: false
+    width: 1280
+    height: 720
+  max_consecutive_decode_errors: 5
+
+detection:
+  model: yolo11n.pt
+  confidence_threshold: 0.25
+  iou_threshold: 0.70
+  image_size: 640
+  device: auto
+
+tracking:
+  track_high_threshold: 0.25
+  track_low_threshold: 0.10
+  new_track_threshold: 0.25
+  track_buffer_frames: 30
+  match_threshold: 0.80
+  fuse_score: true
+  trajectory_history_length: 30
+
+# Geometry uses source-frame pixel coordinates. Configure it for each camera.
+counting:
+  lines:
+    - id: main-entrance
+      start: [320, 360]
+      end: [960, 360]
+      entry_direction: negative_to_positive
+  rois:
+    - id: monitored-area
+      points: [[0, 0], [1279, 0], [1279, 719], [0, 719]]
+  crossing_cooldown_seconds: 2.0
+  line_hysteresis_pixels: 8.0
+
+aggregation:
+  interval_minutes: 1
+  initial_occupancy: null
+
+output:
+  annotated_video_path: outputs/annotated_video.mp4
+  database_path: outputs/analytics.sqlite3
+  csv_path: outputs/traffic_statistics.csv
+  json_path: outputs/traffic_statistics.json
+  privacy_blur_faces: false
+
+demographics:
+  age_estimation_enabled: false
+  external_nationality_data_path: null
+  synthetic_demo_data_enabled: false
+

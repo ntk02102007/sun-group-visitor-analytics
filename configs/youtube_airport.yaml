@@ -1,0 +1,63 @@
+project:
+  source_id: youtube-F7_BwCS6r5M-authorized-copy
+  log_level: INFO
+  random_seed: 42
+
+# Metadata observed on 2026-12-09: 326 seconds, 1920x1080 maximum, 29 FPS.
+# This project does not download the YouTube video automatically. Place an
+# authorized 1280x720 copy at this path, or update the path and geometry.
+video:
+  input_path: data/raw/airport_sfo_authorized.mp4
+  sample_every_n_frames: 1
+  resize:
+    enabled: true
+    width: 1280
+    height: 720
+  max_consecutive_decode_errors: 5
+
+detection:
+  model: yolo11n.pt
+  confidence_threshold: 0.25
+  iou_threshold: 0.70
+  image_size: 640
+  device: auto
+
+tracking:
+  track_high_threshold: 0.25
+  track_low_threshold: 0.10
+  new_track_threshold: 0.25
+  track_buffer_frames: 45
+  match_threshold: 0.80
+  fuse_score: true
+  trajectory_history_length: 45
+
+# Provisional geometry for a 1280x720 copy. It demonstrates the mechanics but
+# MUST be calibrated to a meaningful corridor/doorway before interpreting
+# entry and exit. The full-frame ROI measures currently visible tracked people.
+counting:
+  lines:
+    - id: provisional-midline
+      start: [120, 420]
+      end: [1160, 420]
+      entry_direction: negative_to_positive
+  rois:
+    - id: full-frame
+      points: [[0, 0], [1279, 0], [1279, 719], [0, 719]]
+  crossing_cooldown_seconds: 2.0
+  line_hysteresis_pixels: 12.0
+
+aggregation:
+  interval_minutes: 1
+  initial_occupancy: null
+
+output:
+  annotated_video_path: outputs/airport_sfo_annotated.mp4
+  database_path: outputs/analytics.sqlite3
+  csv_path: outputs/airport_sfo_crossing_events.csv
+  json_path: outputs/airport_sfo_summary.json
+  privacy_blur_faces: false
+
+demographics:
+  age_estimation_enabled: false
+  external_nationality_data_path: null
+  synthetic_demo_data_enabled: false

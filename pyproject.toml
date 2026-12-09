@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sun-group-visitor-analytics"
+version = "0.2.0"
+description = "Privacy-conscious CCTV visitor analytics proof of concept"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { text = "Proprietary - evaluation use only" }
+authors = [{ name = "Sun Group IT Internship Project" }]
+dependencies = [
+  "numpy==2.0.2",
+  "opencv-python>=4.9,<4.11",
+  "PyYAML>=6.0.1,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0,<9",
+  "pytest-cov>=5.0,<7",
+  "pandas>=2.2,<4",
+  "plotly>=5.20,<7",
+  "streamlit>=1.33,<2",
+  "imageio-ffmpeg>=0.5,<1",
+]
+analytics = [
+  "pandas>=2.2,<4",
+  "plotly>=5.20,<7",
+  "streamlit>=1.33,<2",
+  "imageio-ffmpeg>=0.5,<1",
+]
+ml = [
+  "torch==2.5.1",
+  "torchvision==0.20.1",
+  "ultralytics==8.3.40",
+  "lapx==0.13.1",
+]
+all = [
+  "pandas>=2.2,<4",
+  "plotly>=5.20,<7",
+  "streamlit>=1.33,<2",
+  "imageio-ffmpeg>=0.5,<1",
+  "torch==2.5.1",
+  "torchvision==0.20.1",
+  "ultralytics==8.3.40",
+  "lapx==0.13.1",
+]
+
+[project.scripts]
+visitor-analytics = "visitor_analytics.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+branch = true
+source = ["visitor_analytics", "dashboard"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 80
+
